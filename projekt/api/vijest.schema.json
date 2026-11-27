@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Unos ili izmjena vijesti",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["naslov", "sazetak", "sadrzaj", "kategorija_id", "status"],
+  "properties": {
+    "naslov": { "type": "string", "minLength": 1, "maxLength": 200, "pattern": "\\S" },
+    "sazetak": { "type": "string", "maxLength": 65535 },
+    "sadrzaj": { "type": "string", "maxLength": 1000000 },
+    "kategorija_id": { "type": "integer", "minimum": 1, "maximum": 4294967295 },
+    "status": { "enum": ["skica", "objavljeno"] }
+  },
+  "if": { "properties": { "status": { "const": "objavljeno" } } },
+  "then": {
+    "properties": {
+      "sazetak": { "pattern": "\\S" },
+      "sadrzaj": { "pattern": "\\S" }
+    }
+  }
+}
